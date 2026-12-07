@@ -1,42 +1,93 @@
 [
   {
-    "id": "ai-community-logo",
-    "title": "İzmir Bakırçay AI Community Logo",
+    "id": "logo-design",
+    "title": "Logo Design",
     "category": "design",
-    "year": 2026,
-    "status": "concept",
-    "aiAssisted": true,
-    "summary": "Logo concept for the university AI community: a geometric halftone Ç with a hidden eye.",
-    "story": "As the community's graphic editor I explored several directions before landing on a burgundy and black geometric halftone Ç with an eye hidden at its center. I set the direction, judged every round and cut the options that didn't hold up.",
-    "process": [
-      "Galaxy and orbit explorations",
-      "A neural network idea",
-      "A white version built on the university logo",
-      "Dropped a direction that came too close to its reference",
-      "Dropped a fiery version on purpose: it looked too much like the Eye of Sauron",
-      "Final: a burgundy and black geometric halftone Ç with a hidden eye"
-    ],
+    "year": null,
+    "published": true,
+    "summary": "Logo concepts and a band identity, from first idea to final mark.",
+    "story": "A selection of logo work. Each project starts wide, then I cut the directions that don't hold up until one strong mark is left.",
+    "process": [],
     "tools": [],
     "cover": "",
+    "items": [
+      {
+        "title": "AI Club",
+        "status": "concept",
+        "aiAssisted": true,
+        "note": "A burgundy and black geometric halftone Ç with an eye hidden at its center. Before it I explored galaxy and orbit shapes, a neural network idea and a white version built on the university logo, and dropped a fiery version on purpose: it looked too much like the Eye of Sauron.",
+        "images": []
+      },
+      {
+        "title": "Kanıt",
+        "aiAssisted": true,
+        "note": "Logo for a dark / black metal band. A blood trail runs through the letters K, A and N, so the name also reads \"KAN\", Turkish for blood. The set also includes a Spotify background and an album cover.",
+        "images": []
+      }
+    ],
     "links": { "youtube": "", "github": "" },
     "credit": ""
   },
   {
-    "id": "kanit-band-identity",
-    "title": "Kanıt: Band Identity",
+    "id": "character-design",
+    "title": "Character Design",
     "category": "design",
-    "year": null,
-    "aiAssisted": true,
-    "summary": "Logo, Spotify background and album cover for a dark / black metal band.",
-    "story": "A visual identity for Kanıt (Turkish for \"evidence\"), a dark / black metal band. The logo hides a detail: a blood trail runs through the letters K, A and N, so the name also reads \"KAN\", Turkish for blood.",
-    "process": [
-      "Logo with a blood trail through K, A and N that spells \"KAN\"",
-      "Spotify background",
-      "Album cover"
+    "year": 2026,
+    "published": true,
+    "pixelArt": true,
+    "summary": "The Gwynbleiddev mascot: a 48×56 pixel-art vampire-elf with four expressions.",
+    "story": "The channel's mascot is a vampire-elf drawn in code, not in a paint program. Its signatures are a white streak in the hair, amber eyes and an amber cursor badge on the cloak.",
+    "process": [],
+    "tools": ["Python", "Pillow"],
+    "cover": "assets/images/character-design-cover.webp",
+    "items": [
+      {
+        "title": "Expressions",
+        "aiAssisted": false,
+        "note": "Four expressions share one body, so the character stays the same in every scene: idle, talk, blink and smirk.",
+        "images": [
+          { "src": "assets/images/mascot.png", "alt": "Mascot, idle expression" },
+          { "src": "assets/images/mascot-talk.png", "alt": "Mascot, talk expression with fangs showing" },
+          { "src": "assets/images/mascot-blink.png", "alt": "Mascot, blink expression with closed eyes" },
+          { "src": "assets/images/mascot-smirk.png", "alt": "Mascot, smirk expression" }
+        ]
+      }
     ],
+    "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/pixel-studio" },
+    "credit": ""
+  },
+  {
+    "id": "visual-identity",
+    "title": "Visual Identity",
+    "category": "design",
+    "year": 2026,
+    "published": true,
+    "summary": "The gothic Y2K identity of my YouTube channel: palette, motion rules and style guide.",
+    "story": "A full visual identity for the Gwynbleiddev channel, described as a 2000s console ad set in a vampire's castle: warm burgundy against cold navy.",
+    "process": [],
     "tools": [],
     "cover": "",
-    "links": { "youtube": "", "github": "" },
+    "items": [
+      {
+        "title": "Palette",
+        "aiAssisted": false,
+        "note": "blood_coal: thirteen colors, each with a role (background, brand, accent, night), so every scene and every page uses the same system.",
+        "images": []
+      },
+      {
+        "title": "Motion rules",
+        "aiAssisted": false,
+        "note": "A shared motion language: elements dither in over 6 frames while easing 4 px into place, leave in 4 frames, arrive 4 frames apart, and subtitles appear word by word with the key word in amber.",
+        "images": []
+      },
+      {
+        "title": "Style guide",
+        "aiAssisted": false,
+        "note": "Rules for every video: PS2-inspired intros in a navy void, night scenes where CRT screens carry the information, word-by-word subtitles with the key word in amber, and one shared end card.",
+        "images": []
+      }
+    ],
+    "links": { "youtube": "https://www.youtube.com/@Gwynbleiddev", "github": "" },
     "credit": ""
   },
   {
@@ -44,149 +95,26 @@
     "title": "Pixel Studio",
     "category": "code",
     "year": 2026,
-    "aiAssisted": false,
+    "published": true,
     "summary": "A Python engine that renders vertical 1080×1920 pixel-art videos from code.",
     "story": "Pixel Studio renders every Gwynbleiddev video. Scenes are written in code; the engine draws them on a 270×480 canvas, scales them up 4× with nearest-neighbor and encodes a 30 fps video with FFmpeg.",
     "process": [
       "Role-based palette system: one parameter switches a whole video to another palette",
       "Turkish pixel typography with word-by-word subtitles",
       "Retro look: Bayer dithering, vignette, CRT scanlines and blocky transitions",
-      "Reusable props and a four-expression mascot",
-      "Pixel-style 3D render module"
+      "Reusable props and a four-expression mascot"
     ],
     "tools": ["Python", "Pillow", "NumPy", "FFmpeg"],
     "cover": "",
+    "items": [
+      {
+        "title": "3D render module",
+        "aiAssisted": false,
+        "note": "A small 3D renderer written from scratch: a triangle rasterizer with a z-buffer, an outline pass drawn from depth edges, a 2:1 isometric camera and pixel snapping, so edges don't shimmer when the camera moves.",
+        "images": []
+      }
+    ],
     "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/pixel-studio" },
-    "credit": ""
-  },
-  {
-    "id": "gwynbleiddev-shorts",
-    "title": "Gwynbleiddev Shorts",
-    "category": "video",
-    "year": 2026,
-    "aiAssisted": false,
-    "summary": "Pixel-art Shorts about the hidden history and tricks of game development.",
-    "story": "I write, design and edit short vertical videos for YouTube and Instagram. Every scene is rendered with Pixel Studio, my own engine.",
-    "process": [
-      "Write the script",
-      "Design the scenes and render them with Pixel Studio",
-      "Edit the final video"
-    ],
-    "tools": ["Pixel Studio", "Premiere Pro"],
-    "cover": "",
-    "links": { "youtube": "https://www.youtube.com/@Gwynbleiddev", "github": "" },
-    "credit": ""
-  },
-  {
-    "id": "gwynbleiddev-mascot",
-    "title": "Gwynbleiddev Mascot",
-    "category": "design",
-    "year": 2026,
-    "aiAssisted": false,
-    "summary": "A 48×56 pixel-art character defined entirely in code, with four expressions.",
-    "story": "The channel's mascot is a vampire-elf drawn in code, not in a paint program. It has four expressions: idle, talk, blink and smirk. Its signatures are a white streak in the hair, amber eyes and an amber cursor badge on the cloak.",
-    "process": [
-      "Shapes and colors defined in code from palette roles",
-      "Four expressions: idle, talk, blink and smirk",
-      "Signatures: white streak, amber eyes, cursor badge"
-    ],
-    "tools": ["Python", "Pillow"],
-    "cover": "",
-    "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/pixel-studio" },
-    "credit": ""
-  },
-  {
-    "id": "pixel-3d-renderer",
-    "title": "Pixel-Style 3D Renderer",
-    "category": "code",
-    "year": 2026,
-    "aiAssisted": false,
-    "summary": "The render3d module in Pixel Studio: low-poly 3D scenes drawn as crisp pixel art.",
-    "story": "A small 3D renderer written from scratch inside Pixel Studio. It turns low-poly scenes into pixel art that matches the rest of the channel's look.",
-    "process": [
-      "Triangle rasterizer with a z-buffer",
-      "Outline pass drawn from depth edges",
-      "2:1 isometric camera",
-      "Pixel snapping, so edges don't shimmer when the camera moves"
-    ],
-    "tools": ["Python", "NumPy"],
-    "cover": "",
-    "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/pixel-studio" },
-    "credit": ""
-  },
-  {
-    "id": "gwynbleiddev-identity",
-    "title": "Gwynbleiddev Visual Identity",
-    "category": "design",
-    "year": 2026,
-    "aiAssisted": false,
-    "summary": "Gothic Y2K identity for my YouTube channel: style guide, palette and motion rules.",
-    "story": "A full visual identity for the Gwynbleiddev channel, described as a 2000s console ad set in a vampire's castle: warm burgundy against cold navy.",
-    "process": [
-      "Gothic Y2K style guide",
-      "The blood_coal palette",
-      "Motion rules"
-    ],
-    "tools": [],
-    "cover": "",
-    "links": { "youtube": "https://www.youtube.com/@Gwynbleiddev", "github": "" },
-    "credit": ""
-  },
-  {
-    "id": "wicked-game-video",
-    "title": "HIM \"Wicked Game\" Video",
-    "category": "video",
-    "year": null,
-    "aiAssisted": false,
-    "summary": "A short video that tells the story of a song.",
-    "story": "A short video built around the story of HIM's \"Wicked Game\". The hook, the script, the voiceover and the edit are mine.",
-    "process": [
-      "Hook",
-      "Script",
-      "Voiceover",
-      "Edit"
-    ],
-    "tools": [],
-    "cover": "",
-    "links": { "youtube": "", "github": "" },
-    "credit": ""
-  },
-  {
-    "id": "library-inventory-system",
-    "title": "Library Inventory System",
-    "category": "code",
-    "year": 2026,
-    "aiAssisted": false,
-    "summary": "A C# WinForms app for managing a library's books, users and loans.",
-    "story": "A desktop app that covers what a library needs day to day: managing the book inventory, signing users in with different permission levels, and tracking loans and returns.",
-    "process": [
-      "Add, update, delete and search books",
-      "User login",
-      "Permission roles",
-      "Borrowing and returns"
-    ],
-    "tools": ["C#", "WinForms"],
-    "cover": "",
-    "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/Kutuphane-Envanter-Sistemi" },
-    "credit": ""
-  },
-  {
-    "id": "treasure-room",
-    "title": "Treasure Room",
-    "category": "code",
-    "year": 2026,
-    "aiAssisted": false,
-    "summary": "A C# console game: find the treasure on a 7×12 map with only three attacks.",
-    "story": "A small console game in C#. You move with the arrow keys across a 7×12 map, you have three attacks, and the treasure is placed at random every time.",
-    "process": [
-      "7×12 map",
-      "Arrow-key movement",
-      "Three attacks",
-      "Random treasure placement"
-    ],
-    "tools": ["C#"],
-    "cover": "",
-    "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/MyFirstGame" },
     "credit": ""
   },
   {
@@ -194,7 +122,7 @@
     "title": "Portfolio Website",
     "category": "code",
     "year": 2026,
-    "aiAssisted": false,
+    "published": true,
     "summary": "This site: plain HTML, CSS and JavaScript, with projects rendered from a JSON file.",
     "story": "My personal portfolio, built without frameworks. Every project lives in one JSON file and the page builds its cards and detail views from it.",
     "process": [
@@ -208,21 +136,80 @@
     "credit": ""
   },
   {
-    "id": "blender-bonfire-sword",
-    "title": "Bonfire & Sword",
+    "id": "gwynbleiddev-shorts",
+    "title": "Gwynbleiddev Shorts",
+    "category": "video",
+    "year": 2026,
+    "published": true,
+    "summary": "Pixel-art Shorts about the hidden history and tricks of game development.",
+    "story": "I write, design and edit short vertical videos for YouTube and Instagram. Every scene is rendered with Pixel Studio, my own engine.",
+    "process": [
+      "Write the script",
+      "Design the scenes and render them with Pixel Studio",
+      "Edit the final video"
+    ],
+    "tools": ["Pixel Studio", "Premiere Pro"],
+    "cover": "",
+    "links": { "youtube": "https://www.youtube.com/@Gwynbleiddev", "github": "" },
+    "credit": ""
+  },
+  {
+    "id": "game-development",
+    "title": "Game Development",
+    "category": "game",
+    "year": null,
+    "published": false,
+    "summary": "Games I build, starting with a Buckshot Roulette–style game in Unity.",
+    "story": "Content coming soon.",
+    "process": [],
+    "tools": ["Unity"],
+    "cover": "",
+    "items": [
+      {
+        "title": "Buckshot Roulette–style game",
+        "aiAssisted": false,
+        "note": "A Buckshot Roulette–style game built in Unity. Content coming soon.",
+        "images": []
+      }
+    ],
+    "links": { "youtube": "", "github": "" },
+    "credit": ""
+  },
+  {
+    "id": "3d-modeling",
+    "title": "3D Modeling",
     "category": "3d",
     "year": null,
-    "status": "in progress",
-    "aiAssisted": false,
-    "summary": "My first Blender project: a sword built from primitives beside a bonfire.",
-    "story": "My first project in Blender. I built the sword from primitive shapes, added carved details and gave each part its own material color.",
-    "process": [
-      "Sword built from primitives",
-      "Carved details",
-      "Material colors"
-    ],
+    "published": false,
+    "summary": "Modeling work in Blender, starting with a bonfire and a sword.",
+    "story": "My 3D work in Blender.",
+    "process": [],
     "tools": ["Blender"],
     "cover": "",
+    "items": [
+      {
+        "title": "Bonfire & Sword",
+        "status": "in progress",
+        "aiAssisted": false,
+        "note": "My first Blender project: a sword built from primitives, with carved details and material colors, next to a bonfire.",
+        "images": []
+      }
+    ],
+    "links": { "youtube": "", "github": "" },
+    "credit": ""
+  },
+  {
+    "id": "sound-production",
+    "title": "Sound Production",
+    "category": "sound",
+    "year": null,
+    "published": false,
+    "summary": "Sound and music work.",
+    "story": "Content coming soon.",
+    "process": [],
+    "tools": [],
+    "cover": "",
+    "items": [],
     "links": { "youtube": "", "github": "" },
     "credit": ""
   }

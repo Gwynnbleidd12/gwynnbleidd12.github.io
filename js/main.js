@@ -5,10 +5,13 @@
 
 // --- 1. Settings and page elements ----------------------------------------
 
+// The order of this object is the order of the filter buttons.
 const CATEGORY_LABELS = {
   design: 'Design',
+  game: 'Game',
   '3d': '3D',
   video: 'Video',
+  sound: 'Sound',
   code: 'Code',
 };
 
@@ -46,12 +49,20 @@ async function loadProjects() {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    projects = await response.json();
+    const allProjects = await response.json();
+    projects = allProjects.filter(isReady);
+    renderFilters();
     renderCards();
   } catch (error) {
     console.error('Could not load projects:', error);
     showMessage('Projects could not be loaded right now. Please refresh the page or try again later.');
   }
+}
+
+// A card goes on the page only when it is published and has a cover image.
+// Unfinished cards can stay in the JSON without showing up.
+function isReady(project) {
+  return project.published === true && Boolean(project.cover);
 }
 
 function showMessage(text) {
@@ -92,7 +103,6 @@ function createCard(project, index) {
   body.append(heading);
 
   body.append(createElement('p', 'card-summary', project.summary));
-  if (project.aiAssisted) body.append(createAiNote());
   item.append(body);
   return item;
 }
@@ -110,7 +120,7 @@ function createMeta(project) {
   return meta;
 }
 
-// Shown on AI-assisted work, on the card and in the detail view.
+// Shown next to an AI-assisted item in the detail view.
 function createAiNote() {
   return createElement('p', 'ai-note', 'AI-assisted · art direction by me');
 }
@@ -119,6 +129,7 @@ function createAiNote() {
 // If the image file fails to load, the placeholder takes its place.
 function createCover(project) {
   const cover = createElement('div', `cover cover-${project.category}`);
+  if (project.pixelArt) cover.classList.add('is-pixel-art');
 
   if (project.cover) {
     const image = createElement('img');
@@ -141,6 +152,31 @@ function createPlaceholder(project) {
 }
 
 // --- 5. Filters -------------------------------------------------------------
+
+// Builds one button per category that has at least one visible card,
+// in the order of CATEGORY_LABELS, with "All" first.
+function renderFilters() {
+  const usedCategories = new Set(projects.map((project) => project.category));
+  const categories = Object.keys(CATEGORY_LABELS).filter((key) => usedCategories.has(key));
+
+  const buttons = [createFilterButton('all', 'All', true)];
+  for (const key of categories) {
+    buttons.push(createFilterButton(key, CATEGORY_LABELS[key], false));
+  }
+  filters.replaceChildren(...buttons);
+
+  // No cards, no filters. One category only: "All" and that one still show,
+  // so the row is there from the first published card.
+  filters.hidden = projects.length === 0;
+}
+
+function createFilterButton(filter, label, pressed) {
+  const button = createElement('button', 'pill', label);
+  button.type = 'button';
+  button.dataset.filter = filter;
+  button.setAttribute('aria-pressed', String(pressed));
+  return button;
+}
 
 filters.addEventListener('click', (event) => {
   const button = event.target.closest('.pill');
@@ -185,11 +221,14 @@ function openProject(project) {
   title.id = 'dialog-title';
 
   const content = [createCover(project), createMeta(project), title];
-  if (project.aiAssisted) content.push(createAiNote());
   content.push(createElement('p', 'dialog-story', project.story));
 
   const video = createVideo(project.links && project.links.youtube, project.title);
   if (video) content.push(video);
+
+  if (project.items && project.items.length) {
+    content.push(...project.items.map((item) => createItem(item, project.pixelArt)));
+  }
 
   if (project.process && project.process.length) {
     content.push(createElement('h3', 'dialog-heading', 'Process'));
@@ -215,6 +254,36 @@ function openProject(project) {
   dialogBody.replaceChildren(...content);
   dialogBody.scrollTop = 0;
   dialog.showModal();
+}
+
+// One sub-project inside a card (e.g. "AI Club" inside "Logo Design"):
+// a short title, its own labels, a note and a small image gallery.
+function createItem(item, isPixelArt) {
+  const section = createElement('section', 'item');
+
+  const head = createElement('div', 'item-head');
+  head.append(createElement('h3', 'item-title', item.title));
+  if (item.status) head.append(createElement('span', 'tag tag-status', item.status));
+  section.append(head);
+
+  if (item.aiAssisted) section.append(createAiNote());
+  if (item.note) section.append(createElement('p', 'item-note', item.note));
+
+  if (item.images && item.images.length) {
+    const gallery = createElement('div', 'item-gallery');
+    if (isPixelArt) gallery.classList.add('is-pixel-art');
+    // An image is either a path ("assets/images/x.webp") or { src, alt }
+    // when it needs its own description.
+    item.images.forEach((entry, i) => {
+      const image = createElement('img');
+      image.src = typeof entry === 'string' ? entry : entry.src;
+      image.alt = (typeof entry === 'object' && entry.alt) || `${item.title}, image ${i + 1}`;
+      image.loading = 'lazy';
+      gallery.append(image);
+    });
+    section.append(gallery);
+  }
+  return section;
 }
 
 // Process items can be text steps or image paths ("assets/images/x-step1.webp").
@@ -291,7 +360,10 @@ dialog.addEventListener('click', (event) => {
 
 // After closing (button, Esc or backdrop), stop any video and return
 // keyboard focus to the card that opened the dialog.
+// The close event arrives a moment after closing; if another card has opened
+// the dialog again in between, its new content must not be wiped.
 dialog.addEventListener('close', () => {
+  if (dialog.open) return;
   dialogBody.replaceChildren();
   if (lastOpener) lastOpener.focus();
 });

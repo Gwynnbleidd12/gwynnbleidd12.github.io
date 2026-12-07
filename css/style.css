@@ -737,9 +737,17 @@ main > section:not(.hero) {
 }
 
 .cover-design .cover-placeholder { --from: var(--main_dk); --to: var(--night); }
-.cover-3d     .cover-placeholder { --from: var(--night);   --to: var(--mid); }
 .cover-video  .cover-placeholder { --from: var(--main);    --to: var(--bg0); }
 .cover-code   .cover-placeholder { --from: var(--night);   --to: var(--bg0); }
+.cover-game   .cover-placeholder { --from: var(--main_dk); --to: var(--bg0); }
+.cover-3d     .cover-placeholder { --from: var(--brown);   --to: var(--bg0); }
+.cover-sound  .cover-placeholder { --from: var(--night);   --to: var(--main_dk); }
+
+/* Pixel art (the mascot only): keep hard pixel edges and never crop it. */
+.is-pixel-art img {
+  image-rendering: pixelated;
+  object-fit: contain;
+}
 
 /* Project dialog ----------------------------------------------------------- */
 .project-dialog {
@@ -816,6 +824,56 @@ body:has(.project-dialog[open]) {
 }
 
 /* "ol." is needed to beat the reset's ol[class], which removes the numbers */
+/* Sub-projects inside a card, each with its own title, labels and gallery */
+.item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background-color: color-mix(in srgb, var(--bg0) 45%, var(--bg1));
+  border: 1px solid var(--bg2);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.item-title {
+  font-size: var(--text-h3);
+}
+
+.item-note {
+  color: color-mix(in srgb, var(--light) 85%, var(--bg1));
+}
+
+/* Gallery: as many 12rem columns as fit, images keep their own shape */
+.item-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.item-gallery img {
+  width: 100%;
+  border-radius: calc(var(--radius) - 4px);
+  background-color: var(--night);
+}
+
+/* Mascot expressions: two per row on phones, four side by side from 40rem. */
+.item-gallery.is-pixel-art {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 40rem) {
+  .item-gallery.is-pixel-art {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 ol.process-list {
   display: grid;
   gap: var(--space-1);
