@@ -1,0 +1,135 @@
+# gwynnbleidd12.github.io
+
+Personal portfolio site of Burak Polat (Gwynbleidd), Computer Engineering student at İzmir Bakırçay University.
+Shows graphic design, 3D, video editing and code work in one place. Hosted on GitHub Pages.
+
+Talk to me in Turkish. All code, file, folder, function, variable and CSS class names are in English.
+Site content (texts on the page) is in English.
+
+## How we work: MIXED MODE (you build, I learn and audit)
+
+You write all the code. I don't write code in this project; I learn by watching you and I audit your work.
+My rule still holds: nothing goes into this project that I can't explain. So:
+
+- Work in small steps. One step = one clear change. Then STOP and wait for my approval.
+- After each step, explain what you did and why, in plain Turkish:
+  - HTML/CSS I already know (boilerplate, resets, layout): short explanation, 1-2 sentences per new thing.
+  - JavaScript and anything new to me: explain line by line or block by block, including why you chose
+    this approach over the obvious alternative.
+- After each step, ask me 2-3 short questions to check I understood. Don't move on until I answer.
+  If my answer is wrong, say so directly and explain again.
+- Show me exactly which files and lines changed, so I can audit them.
+- Commit only after I approve a step. Then commit with a clear message and push, so I can review the
+  change as a pull request on GitHub and merge it myself.
+- If I ask you to do something that breaks a rule in this file, tell me which rule and ask before doing it.
+
+## Tech rules
+
+- Plain HTML, CSS and JavaScript. No frameworks, no build step, no npm, no bundler.
+- No external JS libraries. Fonts: Google Fonts is allowed (Pixelify Sans, plus one readable body font).
+- Projects are data, not markup: every work item lives in `data/projects.json`; `js/main.js` fetches it
+  and renders the cards and the filters. Never hard-code project cards in `index.html`.
+- Use ES modules only if needed; keep it simple. I work from the Claude Code app, not a local terminal:
+  I see the result on the live GitHub Pages site after I merge a pull request. If you can, check your
+  own work (open the page, take a screenshot) before handing a step to me.
+- Mobile first and responsive. Must look right at 360px wide and on desktop.
+- Accessibility basics: semantic tags, alt text on every image, visible focus styles, good contrast.
+
+## Folder structure
+
+```
+/
+├── index.html
+├── css/style.css
+├── js/main.js
+├── data/projects.json
+├── assets/images/      # .webp only, max 1600px wide, ideally under 300 KB each
+├── assets/icons/       # favicon, social icons (svg)
+├── assets/cv.pdf
+└── CLAUDE.md
+```
+
+## Media rules
+
+- NO video files in the repo. Videos are embedded from YouTube (@Gwynbleiddev).
+- Images are converted to .webp and resized before committing. Never commit raw PSD/PNG exports.
+- No personal photos of other people. Only my own work.
+
+## Sections of the page
+
+1. Header / nav: logo-name "Gwynbleidd", links to Works, About, Contact.
+2. Hero: mascot sprite, name, one line ("Game developer & graphic designer"), two buttons (See my work / Contact).
+3. Works: filter buttons (All, Design, 3D, Video, Code) + grid of cards rendered from projects.json.
+   Clicking a card opens a detail view (dialog): large image, short story, process steps, tools, links.
+4. About: short paragraph. My angle: I design AND I code my own tools.
+5. Contact: email, Instagram, YouTube, GitHub, LinkedIn, CV download.
+6. Footer: "Gününüz güzel geçsin" sign-off.
+
+## projects.json shape
+
+```json
+{
+  "id": "ai-club-logo",
+  "title": "İzmir Bakırçay AI Club Logo",
+  "category": "design",
+  "year": 2026,
+  "summary": "One sentence shown on the card.",
+  "story": "Longer text for the detail view.",
+  "process": ["image or step", "..."],
+  "tools": ["Photoshop"],
+  "cover": "assets/images/ai-club-logo.webp",
+  "links": { "youtube": "", "github": "" },
+  "credit": ""
+}
+```
+
+`category` is one of: design, 3d, video, code. `credit` is for collaborators (e.g. a base kit made by someone else).
+Unfinished or not officially adopted work is labeled honestly (e.g. "concept").
+
+## Professional first
+
+This site is for job applications (graphic design / editing, later game studios). It must read as a
+professional portfolio first, and as "my style" second. The gothic Y2K identity is the seasoning, not a
+costume: clean layout, generous spacing, strong typography, fast loading, the work is the hero.
+Reference level: portfolios of good independent designers and game artists, not a themed fan page.
+
+## Visual identity: Gothic Y2K
+
+Same identity as my YouTube channel Gwynbleiddev: "a 2000s console ad, but set in a vampire's castle".
+Warm burgundy (vampire) against cold navy (night / Y2K void) is the signature contrast.
+
+Palette `blood_coal` (use these as CSS custom properties in `:root`, never invent other colors):
+
+| role    | hex       | use                                  |
+|---------|-----------|--------------------------------------|
+| bg0     | #0b0809   | page background                      |
+| bg1     | #1a1113   | cards, panels                        |
+| bg2     | #2e1a1e   | hover, borders                       |
+| mid     | #4a2a2a   | muted lines                          |
+| brown   | #6e4630   | secondary details                    |
+| main    | #7a1f2b   | burgundy, primary brand color        |
+| main2   | #b13a3f   | lighter burgundy, hover states       |
+| main_dk | #421018   | dark burgundy, shadows               |
+| light   | #e7d7c1   | bone white, main text                |
+| accent  | #e0a84e   | amber, the ONE highlight per screen  |
+| glow    | #f4e3a1   | soft glow                            |
+| night   | #121a2b   | navy, Y2K void sections              |
+| moon    | #a9bdd6   | pale blue, borders, chrome shine     |
+
+- Typography: Pixelify Sans for headings, logo and buttons only. A clean readable sans for body text.
+- Pixel details: crisp edges, `image-rendering: pixelated` on sprites, small stepped/rounded corners,
+  1px moon-colored borders, Y2K window-style panels (chrome title bar with three small buttons).
+- At most one amber accent visible per screen area.
+- Animations are subtle and short. Respect `prefers-reduced-motion`.
+
+## Mascot
+
+My avatar character: vampire-elf, long black hair with a white streak, pale skin, only the tips of pointed
+ears visible, amber eyes, high pointed burgundy collar, amber cursor badge on the cloak.
+The sprite comes from my pixel-studio engine (`engine/mascot.py`, 48x56 px), exported as PNG and scaled up
+with nearest-neighbor. Never redraw or change the mascot here; never use other games' characters or logos.
+
+## Git
+
+- Small commits with clear English messages (e.g. `feat: render project cards from json`).
+- One pull request per step. I review and merge it; GitHub Pages publishes from `main`.
