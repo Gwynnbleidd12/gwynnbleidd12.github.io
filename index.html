@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Michroma&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
@@ -26,25 +26,46 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="logo" href="#top">Gwynbleidd</a>
-    <nav aria-label="Main">
-      <ul class="nav-list">
-        <li><a href="#works">Works</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="header-inner">
+      <a class="logo" href="#top">Gwynbleidd</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#works">Works</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <img class="hero-mascot" src="assets/images/mascot.png" width="384" height="448"
-           alt="Pixel art mascot: a vampire-elf with long black hair, a white streak and amber eyes">
-      <h1 id="hero-title">Burak Polat</h1>
-      <p class="hero-tagline">Game developer &amp; graphic designer</p>
-      <div class="hero-actions">
-        <a class="button" href="#works">See my work</a>
-        <a class="button button-secondary" href="#contact">Contact</a>
+      <div class="hero-sky" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1 id="hero-title">Burak Polat</h1>
+          <p class="hero-tagline">Game developer &amp; graphic designer</p>
+          <p class="hero-intro">I design visual identities and pixel-art videos, and I build the tools that make them.</p>
+          <div class="hero-actions">
+            <a class="button" href="#works">See my work</a>
+            <a class="button button-secondary" href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div class="panel hero-panel">
+          <div class="panel-bar">
+            <span class="panel-title">gwynbleidd.exe</span>
+            <span class="panel-controls" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+          <div class="mascot" tabindex="0">
+            <img class="mascot-idle" src="assets/images/mascot.png" width="384" height="448"
+                 alt="Pixel art mascot: a vampire-elf with long black hair, a white streak and amber eyes">
+            <img class="mascot-blink" src="assets/images/mascot-blink.png" width="384" height="448" alt="">
+          </div>
+        </div>
       </div>
     </section>
 

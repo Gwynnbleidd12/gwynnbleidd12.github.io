@@ -1,6 +1,7 @@
 /* ==========================================================================
    Gwynbleidd portfolio: design system
-   1. Tokens   2. Reset   3. Base   4. Layout   5. Components   6. Motion
+   1. Tokens   2. Reset   3. Base   4. Layout   5. Components   6. Sections
+   7. Motion
    ========================================================================== */
 
 /* 1. Tokens ---------------------------------------------------------------- */
@@ -21,16 +22,18 @@
   --moon: #a9bdd6;
 
   /* Fonts */
-  --font-pixel: "Pixelify Sans", system-ui, sans-serif;
+  /* Display face (Michroma) for short text only: headings, logo, buttons */
+  --font-display: "Michroma", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Type scale: fluid between 360px and desktop */
+  /* Type scale: fluid between 360px and desktop.
+     Michroma is very wide, so headings are set smaller than usual. */
   --text-small: 0.875rem;                               /* 14px */
   --text-body: 1rem;                                    /* 16px */
-  --text-h3: 1.25rem;                                   /* 20px */
-  --text-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);   /* 28 -> 40px */
-  --text-h1: clamp(2.5rem, 1.9rem + 3vw, 4.5rem);       /* 40 -> 72px */
-  --leading-tight: 1.15;
+  --text-h3: 1.125rem;                                  /* 18px */
+  --text-h2: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);  /* 22 -> 30px */
+  --text-h1: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);   /* 28 -> 52px */
+  --leading-tight: 1.25;
   --leading-body: 1.65;
 
   /* Spacing: 8px base */
@@ -47,7 +50,8 @@
   --gutter: var(--space-2);
 
   /* Details */
-  --radius: 2px;               /* small, almost pixel-sharp corners */
+  --radius: 10px;              /* smooth rounded corners for panels */
+  --radius-pill: 999px;        /* buttons and filter pills */
   --border: 1px solid var(--moon);
   --focus: 2px solid var(--accent);
   --duration: 150ms;
@@ -124,8 +128,8 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-pixel);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 400;                 /* Michroma has a single weight */
   line-height: var(--leading-tight);
   text-wrap: balance;
 }
@@ -163,12 +167,6 @@ a:hover {
   outline-offset: 3px;
 }
 
-/* Pixel art must stay crisp when scaled */
-.hero-mascot,
-.sprite {
-  image-rendering: pixelated;
-}
-
 /* Hidden until a keyboard user tabs to it */
 .skip-link {
   position: absolute;
@@ -186,15 +184,23 @@ a:hover {
 }
 
 /* 4. Layout ---------------------------------------------------------------- */
-.site-header,
-main > section,
+/* Centered content column. The header and hero stretch full width for their
+   backgrounds, so their inner wrappers get the column instead. */
+.header-inner,
+.hero-inner,
+main > section:not(.hero),
 .site-footer {
   width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
 }
 
-main > section {
+main > section:not(.hero) {
   padding-block: var(--space-6);
+}
+
+/* Anchor jumps stop below the sticky header instead of under it */
+[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 /* 5. Components ------------------------------------------------------------ */
@@ -207,41 +213,42 @@ main > section {
   gap: var(--space-1);
   min-height: 2.75rem;                       /* 44px touch target */
   padding: var(--space-1) var(--space-3);
-  font-family: var(--font-pixel);
-  font-size: var(--text-body);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;                     /* 13px: Michroma reads large */
+  letter-spacing: 0.04em;
   line-height: 1;
   text-decoration: none;
   color: var(--light);
+  /* Glossy Y2K look: lighter top, darker bottom, a soft highlight line inside */
   background-color: var(--main);
+  background-image: linear-gradient(to bottom, var(--main2), var(--main) 55%, var(--main_dk));
   border: 1px solid var(--main2);
-  border-radius: var(--radius);
-  box-shadow: 0 3px 0 var(--main_dk);        /* hard pixel shadow, no blur */
-  transition: background-color var(--duration), transform var(--duration),
-    box-shadow var(--duration);
+  border-radius: var(--radius-pill);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--light) 35%, transparent),
+    0 6px 18px color-mix(in srgb, var(--main_dk) 70%, transparent);
+  transition: filter var(--duration), transform var(--duration);
 }
 
 .button:hover {
   color: var(--light);
-  background-color: var(--main2);
+  filter: brightness(1.15);
 }
 
 .button:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--main_dk);
+  transform: translateY(1px);
 }
 
 .button-secondary {
   background-color: transparent;
+  background-image: linear-gradient(to bottom,
+    color-mix(in srgb, var(--moon) 14%, transparent), transparent 60%);
   border-color: var(--moon);
-  box-shadow: 0 3px 0 var(--night);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--moon) 30%, transparent);
 }
 
 .button-secondary:hover {
   background-color: var(--night);
-}
-
-.button-secondary:active {
-  box-shadow: 0 1px 0 var(--night);
 }
 
 /* Y2K window panel
@@ -274,8 +281,9 @@ main > section {
 }
 
 .panel-title {
-  font-family: var(--font-pixel);
-  font-size: var(--text-small);
+  font-family: var(--font-display);
+  font-size: 0.6875rem;                      /* 11px */
+  letter-spacing: 0.04em;
   color: var(--light);
   white-space: nowrap;
   overflow: hidden;
@@ -288,12 +296,13 @@ main > section {
   flex-shrink: 0;
 }
 
+/* Three small glossy window buttons */
 .panel-controls > span {
-  width: 0.75rem;
-  height: 0.75rem;
-  background-color: var(--night);
+  width: 0.625rem;
+  height: 0.625rem;
+  background-image: linear-gradient(to bottom, var(--moon), var(--night));
   border: 1px solid var(--moon);
-  border-radius: 1px;
+  border-radius: 50%;
 }
 
 .panel-body {
@@ -303,14 +312,15 @@ main > section {
 /* Filter pill: <button class="pill" aria-pressed="true|false"> */
 .pill {
   min-height: 2.75rem;
-  padding: var(--space-1) var(--space-2);
-  font-family: var(--font-pixel);
-  font-size: var(--text-small);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-display);
+  font-size: 0.75rem;                        /* 12px */
+  letter-spacing: 0.04em;
   line-height: 1;
   color: var(--light);
   background-color: var(--bg1);
   border: 1px solid var(--mid);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   transition: background-color var(--duration), border-color var(--duration);
 }
 
@@ -324,10 +334,246 @@ main > section {
   border-color: var(--main2);
 }
 
-/* 6. Motion ---------------------------------------------------------------- */
+/* 6. Sections -------------------------------------------------------------- */
+
+/* Header: sticks to the top with a thin see-through bar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: color-mix(in srgb, var(--bg0) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid color-mix(in srgb, var(--mid) 70%, transparent);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 3.5rem;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--light);
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.nav-list a {
+  display: block;
+  padding-block: var(--space-1);
+  font-size: var(--text-small);
+  color: var(--light);
+  text-decoration: none;
+}
+
+.logo:hover,
+.nav-list a:hover {
+  color: var(--glow);
+}
+
+.nav-list a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 48rem) {
+  .header-inner {
+    min-height: 4rem;
+  }
+
+  .nav-list {
+    gap: var(--space-4);
+  }
+
+  .nav-list a {
+    font-size: var(--text-body);
+  }
+}
+
+/* Hero: night-to-burgundy backdrop, text first, mascot as a small signature */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-5) var(--space-6);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 85% 10%,
+      color-mix(in srgb, var(--main_dk) 55%, transparent), transparent 70%),
+    linear-gradient(to bottom, var(--night), var(--bg0));
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+/* Subtle chrome on the name: bone white fading to pale moon blue */
+.hero h1 {
+  color: var(--light);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1 {
+    background-image: linear-gradient(to bottom, var(--light) 45%, var(--moon));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.hero-tagline {
+  margin-top: var(--space-2);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  color: var(--moon);
+}
+
+.hero-intro {
+  margin-top: var(--space-2);
+  max-width: 38ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Mobile: the mascot window sits above the name, small */
+.hero-panel {
+  order: -1;
+  justify-self: start;
+  background-color: var(--night);   /* matches the mascot's backdrop edge */
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--main_dk) 70%, transparent);
+}
+
+/* 3x the 48px sprite = 144px: whole numbers keep every pixel the same size.
+   Centered, because the title bar can be a little wider than the sprite. */
+.mascot {
+  position: relative;
+  width: 144px;
+  margin-inline: auto;
+  aspect-ratio: 48 / 56;
+  background-image: radial-gradient(circle at 50% 40%,
+    color-mix(in srgb, var(--moon) 14%, var(--night)), var(--night) 70%);
+}
+
+/* The mascot is the only pixel art on the site: keep its pixels crisp */
+.mascot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* The blink frame sits on top of the idle frame, hidden until needed.
+   visibility switches instantly: no fade, so the pixels stay crisp. */
+.mascot-blink {
+  visibility: hidden;
+}
+
+.mascot:focus-visible {
+  outline-offset: -3px;   /* the panel clips anything drawn outside it */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot:focus-visible .mascot-blink,
+  .mascot.is-blinking .mascot-blink {
+    visibility: visible;
+  }
+}
+
+/* Only real mouse hover: on touch screens hover would "stick" after a tap */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mascot:hover .mascot-blink {
+    visibility: visible;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-block: var(--space-7);
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-6);
+  }
+
+  .hero-panel {
+    order: 0;
+    justify-self: end;
+  }
+
+  /* 4x = 192px */
+  .mascot {
+    width: 192px;
+  }
+}
+
+/* Floating soft lights behind the hero, kept faint and mostly on the right */
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-sky span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--glow);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--glow) 50%, transparent);
+  opacity: 0;
+  animation: drift 16s linear infinite;
+}
+
+.hero-sky span:nth-child(1) { left: 88%; top: 72%; }
+.hero-sky span:nth-child(2) { left: 72%; top: 88%; width: 3px; height: 3px; background-color: var(--moon); animation-duration: 19s; animation-delay: -6s; }
+.hero-sky span:nth-child(3) { left: 95%; top: 42%; width: 5px; height: 5px; animation-duration: 17s; animation-delay: -3s; }
+.hero-sky span:nth-child(4) { left: 62%; top: 94%; width: 3px; height: 3px; background-color: var(--moon); animation-duration: 21s; animation-delay: -11s; }
+.hero-sky span:nth-child(5) { left: 4%; top: 85%; width: 3px; height: 3px; background-color: var(--moon); animation-duration: 18s; animation-delay: -8s; }
+.hero-sky span:nth-child(6) { left: 80%; top: 58%; background-color: var(--main2); animation-duration: 15s; animation-delay: -13s; }
+
+/* Fewer lights on small screens, where the text fills the width */
+@media (max-width: 47.99rem) {
+  .hero-sky span:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@keyframes drift {
+  0%   { transform: translateY(0);      opacity: 0; }
+  15%  { opacity: 0.5; }
+  85%  { opacity: 0.5; }
+  100% { transform: translateY(-144px); opacity: 0; }
+}
+
+/* 7. Motion ---------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Lights stay where they are, faintly visible */
+  .hero-sky span {
+    animation: none;
+    opacity: 0.3;
   }
 
   *,
