@@ -66,7 +66,7 @@
     "story": "A full visual identity for the Gwynbleiddev channel, described as a 2000s console ad set in a vampire's castle: warm burgundy against cold navy.",
     "process": [],
     "tools": [],
-    "cover": "",
+    "cover": "assets/images/visual-identity-cover.webp",
     "items": [
       {
         "title": "Palette",
@@ -105,7 +105,7 @@
       "Reusable props and a four-expression mascot"
     ],
     "tools": ["Python", "Pillow", "NumPy", "FFmpeg"],
-    "cover": "",
+    "cover": "assets/images/pixel-studio-cover.webp",
     "items": [
       {
         "title": "3D render module",
@@ -131,7 +131,7 @@
       "Cards, filters and dialog in JavaScript"
     ],
     "tools": ["HTML", "CSS", "JavaScript"],
-    "cover": "",
+    "cover": "assets/images/portfolio-site-cover.webp",
     "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/gwynnbleidd12.github.io" },
     "credit": ""
   },
@@ -149,8 +149,8 @@
       "Edit the final video"
     ],
     "tools": ["Pixel Studio", "Premiere Pro"],
-    "cover": "",
-    "links": { "youtube": "https://www.youtube.com/@Gwynbleiddev", "github": "" },
+    "cover": "assets/images/gwynbleiddev-shorts-cover.webp",
+    "links": { "youtube": "https://www.youtube.com/shorts/39jdrrJZJNM", "github": "" },
     "credit": ""
   },
   {
@@ -158,13 +158,21 @@
     "title": "Game Development",
     "category": "game",
     "year": null,
-    "published": false,
-    "summary": "Games I build, starting with a Buckshot Roulette–style game in Unity.",
-    "story": "Content coming soon.",
+    "published": true,
+    "summary": "From a C# console game to Unity: the games I build.",
+    "story": "I started with a small C# console game and now build in Unity, where I'm working on a Buckshot Roulette–style game.",
     "process": [],
-    "tools": ["Unity"],
-    "cover": "",
+    "tools": ["Unity", "Unreal Engine 5", "Godot", "C#"],
+    "cover": "assets/images/game-development-cover.webp",
     "items": [
+      {
+        "title": "Treasure Room",
+        "aiAssisted": false,
+        "note": "My first game: a C# console game on a 7×12 cave map, with arrow-key movement, three attack chances and a randomized treasure room.",
+        "images": [
+          { "src": "assets/images/treasure-room.webp", "alt": "Treasure Room console game: the welcome text and a 7×12 map of dots with the player P and two X marks" }
+        ]
+      },
       {
         "title": "Buckshot Roulette–style game",
         "aiAssisted": false,
@@ -172,27 +180,29 @@
         "images": []
       }
     ],
-    "links": { "youtube": "", "github": "" },
-    "credit": ""
+    "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/MyFirstGame" },
+    "credit": "The level in the cover image is from Unity's FPS Microgame template."
   },
   {
     "id": "3d-modeling",
     "title": "3D Modeling",
     "category": "3d",
     "year": null,
-    "published": false,
+    "published": true,
     "summary": "Modeling work in Blender, starting with a bonfire and a sword.",
     "story": "My 3D work in Blender.",
     "process": [],
     "tools": ["Blender"],
-    "cover": "",
+    "cover": "assets/images/3d-modeling-cover.webp",
     "items": [
       {
         "title": "Bonfire & Sword",
-        "status": "in progress",
+        "status": "Work in progress",
         "aiAssisted": false,
-        "note": "My first Blender project: a sword built from primitives, with carved details and material colors, next to a bonfire.",
-        "images": []
+        "note": "My first Blender project: a sword built from primitives (cube blade and guard, cylinder grip, icosphere pommel), engraved details and material colors; part of a bonfire scene.",
+        "images": [
+          { "src": "assets/images/3d-modeling-cover.webp", "alt": "Sword model in the Blender viewport: dark red blade, gold guard and orange grip" }
+        ]
       }
     ],
     "links": { "youtube": "", "github": "" },

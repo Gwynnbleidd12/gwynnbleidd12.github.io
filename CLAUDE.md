@@ -1,7 +1,7 @@
 # gwynnbleidd12.github.io
 
 Personal portfolio site of Burak Polat (Gwynbleidd), Computer Engineering student at İzmir Bakırçay University.
-Shows graphic design, 3D, video editing and code work in one place. Hosted on GitHub Pages.
+Shows graphic design, game development, 3D, video editing, sound and code work in one place. Hosted on GitHub Pages.
 
 Talk to me in Turkish. All code, file, folder, function, variable and CSS class names are in English.
 Site content (texts on the page) is in English.
@@ -63,32 +63,55 @@ My rule still holds: nothing goes into this project that I can't explain. So:
 
 1. Header / nav: logo-name "Gwynbleidd", links to Works, About, Contact.
 2. Hero: mascot sprite, name, one line ("Game developer & graphic designer"), two buttons (See my work / Contact).
-3. Works: filter buttons (All, Design, 3D, Video, Code) + grid of cards rendered from projects.json.
-   Clicking a card opens a detail view (dialog): large image, short story, process steps, tools, links.
+3. Works: filter buttons + grid of cards, both rendered from projects.json.
+   Filters are never hard-coded: "All" plus one button per category that has a visible card, always in
+   this order: All, Design, Game, 3D, Video, Sound, Code. A filter appears by itself once a card in its
+   category goes live.
+   Clicking a card opens a detail view (dialog): large image, short story, sub-items, process steps,
+   tools, links.
 4. About: short paragraph. My angle: I design AND I code my own tools.
 5. Contact: email, Instagram, YouTube, GitHub, LinkedIn, CV download.
 6. Footer: "Gününüz güzel geçsin" sign-off.
 
 ## projects.json shape
 
+One card per field of work; the individual works live inside it as `items`.
+
 ```json
 {
-  "id": "ai-community-logo",
-  "title": "İzmir Bakırçay AI Community Logo",
+  "id": "logo-design",
+  "title": "Logo Design",
   "category": "design",
   "year": 2026,
+  "published": true,
+  "pixelArt": false,
   "summary": "One sentence shown on the card.",
   "story": "Longer text for the detail view.",
   "process": ["image or step", "..."],
   "tools": ["Photoshop"],
-  "cover": "assets/images/ai-community-logo.webp",
+  "cover": "assets/images/logo-design-cover.webp",
+  "items": [
+    {
+      "title": "AI Community Logo",
+      "status": "concept",
+      "aiAssisted": false,
+      "note": "Short text about this work.",
+      "images": ["assets/images/x.webp", { "src": "assets/images/y.webp", "alt": "Own description" }]
+    }
+  ],
   "links": { "youtube": "", "github": "" },
   "credit": ""
 }
 ```
 
-`category` is one of: design, 3d, video, code. `credit` is for collaborators (e.g. a base kit made by someone else).
-Unfinished or not officially adopted work is labeled honestly (e.g. "concept").
+- `category` is one of: design, game, 3d, video, sound, code.
+- A card shows on the site only when `published` is true AND it has a `cover`. Unfinished cards stay in
+  the JSON with `published: false`.
+- `pixelArt: true` is only for mascot cards: it turns on `image-rendering: pixelated` for that card.
+- `aiAssisted: true` on an item shows "AI-assisted · art direction by me" next to that item, not on the card.
+- `year`, `status`, `pixelArt`, `items` are optional. `credit` is for collaborators (e.g. a base kit made
+  by someone else).
+- Unfinished or not officially adopted work is labeled honestly (e.g. "concept").
 
 ## Professional first
 

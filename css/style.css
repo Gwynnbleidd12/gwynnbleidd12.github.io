@@ -811,6 +811,11 @@ body:has(.project-dialog[open]) {
   margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-1);
 }
 
+/* In the wide dialog header, show the whole cover instead of cropping the work. */
+.dialog-body > .cover img {
+  object-fit: contain;
+}
+
 .dialog-title {
   font-size: var(--text-h2);
 }
@@ -852,7 +857,8 @@ body:has(.project-dialog[open]) {
 /* Gallery: as many 12rem columns as fit, images keep their own shape */
 .item-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  /* auto-fit: a single image spreads over the full width instead of one narrow column */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: var(--space-1);
   margin-top: var(--space-1);
 }
@@ -1007,7 +1013,7 @@ ol.process-list {
 /* Side-by-side skill boxes only when there is room for them */
 @media (min-width: 64rem) {
   .skills {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
