@@ -1,1 +1,340 @@
-/* Styles come in the next step. */
+/* ==========================================================================
+   Gwynbleidd portfolio: design system
+   1. Tokens   2. Reset   3. Base   4. Layout   5. Components   6. Motion
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  /* Palette: blood_coal (CLAUDE.md). Never add colors outside this list. */
+  --bg0: #0b0809;
+  --bg1: #1a1113;
+  --bg2: #2e1a1e;
+  --mid: #4a2a2a;
+  --brown: #6e4630;
+  --main: #7a1f2b;
+  --main2: #b13a3f;
+  --main_dk: #421018;
+  --light: #e7d7c1;
+  --accent: #e0a84e;
+  --glow: #f4e3a1;
+  --night: #121a2b;
+  --moon: #a9bdd6;
+
+  /* Fonts */
+  --font-pixel: "Pixelify Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Type scale: fluid between 360px and desktop */
+  --text-small: 0.875rem;                               /* 14px */
+  --text-body: 1rem;                                    /* 16px */
+  --text-h3: 1.25rem;                                   /* 20px */
+  --text-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);   /* 28 -> 40px */
+  --text-h1: clamp(2.5rem, 1.9rem + 3vw, 4.5rem);       /* 40 -> 72px */
+  --leading-tight: 1.15;
+  --leading-body: 1.65;
+
+  /* Spacing: 8px base */
+  --space-1: 0.5rem;  /*  8px */
+  --space-2: 1rem;    /* 16px */
+  --space-3: 1.5rem;  /* 24px */
+  --space-4: 2rem;    /* 32px */
+  --space-5: 3rem;    /* 48px */
+  --space-6: 4rem;    /* 64px */
+  --space-7: 6rem;    /* 96px */
+
+  /* Layout */
+  --container: 72rem;          /* 1152px */
+  --gutter: var(--space-2);
+
+  /* Details */
+  --radius: 2px;               /* small, almost pixel-sharp corners */
+  --border: 1px solid var(--moon);
+  --focus: 2px solid var(--accent);
+  --duration: 150ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: var(--space-4);
+  }
+}
+
+/* 2. Reset ----------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+/* 3. Base ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg0);
+  color: var(--light);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+
+p {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+small {
+  font-size: var(--text-small);
+}
+
+a {
+  color: var(--moon);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--glow);
+}
+
+::selection {
+  background-color: var(--main);
+  color: var(--light);
+}
+
+/* Visible focus for keyboard users only */
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+
+/* Pixel art must stay crisp when scaled */
+.hero-mascot,
+.sprite {
+  image-rendering: pixelated;
+}
+
+/* Hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--bg1);
+  border: var(--border);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* 4. Layout ---------------------------------------------------------------- */
+.site-header,
+main > section,
+.site-footer {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+main > section {
+  padding-block: var(--space-6);
+}
+
+/* 5. Components ------------------------------------------------------------ */
+
+/* Button: <a class="button"> or <button class="button"> */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;                       /* 44px touch target */
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-pixel);
+  font-size: var(--text-body);
+  line-height: 1;
+  text-decoration: none;
+  color: var(--light);
+  background-color: var(--main);
+  border: 1px solid var(--main2);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 0 var(--main_dk);        /* hard pixel shadow, no blur */
+  transition: background-color var(--duration), transform var(--duration),
+    box-shadow var(--duration);
+}
+
+.button:hover {
+  color: var(--light);
+  background-color: var(--main2);
+}
+
+.button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--main_dk);
+}
+
+.button-secondary {
+  background-color: transparent;
+  border-color: var(--moon);
+  box-shadow: 0 3px 0 var(--night);
+}
+
+.button-secondary:hover {
+  background-color: var(--night);
+}
+
+.button-secondary:active {
+  box-shadow: 0 1px 0 var(--night);
+}
+
+/* Y2K window panel
+   <div class="panel">
+     <div class="panel-bar">
+       <span class="panel-title">Title</span>
+       <span class="panel-controls" aria-hidden="true"><span></span><span></span><span></span></span>
+     </div>
+     <div class="panel-body">...</div>
+   </div> */
+.panel {
+  background-color: var(--bg1);
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.375rem var(--space-1) 0.375rem var(--space-2);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--moon) 30%, var(--night)),
+    var(--night) 55%
+  );
+  border-bottom: var(--border);
+}
+
+.panel-title {
+  font-family: var(--font-pixel);
+  font-size: var(--text-small);
+  color: var(--light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-controls {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.panel-controls > span {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--night);
+  border: 1px solid var(--moon);
+  border-radius: 1px;
+}
+
+.panel-body {
+  padding: var(--space-3);
+}
+
+/* Filter pill: <button class="pill" aria-pressed="true|false"> */
+.pill {
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-pixel);
+  font-size: var(--text-small);
+  line-height: 1;
+  color: var(--light);
+  background-color: var(--bg1);
+  border: 1px solid var(--mid);
+  border-radius: 999px;
+  transition: background-color var(--duration), border-color var(--duration);
+}
+
+.pill:hover {
+  background-color: var(--bg2);
+  border-color: var(--moon);
+}
+
+.pill[aria-pressed="true"] {
+  background-color: var(--main);
+  border-color: var(--main2);
+}
+
+/* 6. Motion ---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
