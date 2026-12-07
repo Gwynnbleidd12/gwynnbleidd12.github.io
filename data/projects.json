@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "ai-club-logo",
+    "title": "İzmir Bakırçay AI Club Logo",
+    "category": "design",
+    "year": 2026,
+    "status": "concept",
+    "summary": "Logo concept for the university AI club: a geometric halftone Ç with a hidden eye.",
+    "story": "As the club's graphic editor I designed its logo concept: a geometric halftone Ç that hides an eye, in a black and burgundy palette. Sample text: the full case study comes later.",
+    "process": ["Sample step: research and sketches", "Sample step: geometric construction", "Sample step: halftone and color tests"],
+    "tools": ["Photoshop"],
+    "cover": "",
+    "links": { "youtube": "", "github": "" },
+    "credit": ""
+  },
+  {
+    "id": "gwynbleiddev-identity",
+    "title": "Gwynbleiddev Visual Identity",
+    "category": "design",
+    "year": 2026,
+    "summary": "Gothic Y2K identity for my YouTube channel: style guide, palette, motion rules and mascot.",
+    "story": "A full visual identity for the Gwynbleiddev channel, described as a 2000s console ad set in a vampire's castle. Sample text: the full case study comes later.",
+    "process": ["Sample step: mood and references", "Sample step: blood_coal palette", "Sample step: mascot and motion rules"],
+    "tools": ["Photoshop", "Python"],
+    "cover": "",
+    "links": { "youtube": "https://www.youtube.com/@Gwynbleiddev", "github": "" },
+    "credit": ""
+  },
+  {
+    "id": "pixel-studio",
+    "title": "Pixel Studio",
+    "category": "code",
+    "year": 2026,
+    "summary": "A Python engine that renders vertical 1080×1920 pixel-art videos from code.",
+    "story": "Pixel Studio renders every Gwynbleiddev video from code: a palette system, Turkish pixel typography, dithering and CRT effects, and a pixel-style 3D render module.",
+    "process": ["Sample step: palette and sprite system", "Sample step: typography and effects", "Sample step: 3D render module"],
+    "tools": ["Python", "Pillow", "NumPy"],
+    "cover": "",
+    "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/pixel-studio" },
+    "credit": ""
+  },
+  {
+    "id": "portfolio-site",
+    "title": "Portfolio Website",
+    "category": "code",
+    "year": 2026,
+    "summary": "This site: plain HTML, CSS and JavaScript, with projects rendered from a JSON file.",
+    "story": "My personal portfolio, built without frameworks. Every project lives in one JSON file and the page builds its cards and detail views from it.",
+    "process": ["Semantic HTML skeleton", "Design system in CSS custom properties", "Cards, filters and dialog in JavaScript"],
+    "tools": ["HTML", "CSS", "JavaScript"],
+    "cover": "",
+    "links": { "youtube": "", "github": "https://github.com/Gwynnbleidd12/gwynnbleidd12.github.io" },
+    "credit": ""
+  },
+  {
+    "id": "gwynbleiddev-shorts",
+    "title": "Gwynbleiddev Shorts",
+    "category": "video",
+    "year": 2026,
+    "summary": "Pixel-art Shorts about the hidden history and tricks of game development.",
+    "story": "I write, design and edit short vertical videos for YouTube and Instagram. Sample text: a featured Short will be embedded here.",
+    "process": ["Sample step: script", "Sample step: render with Pixel Studio", "Sample step: edit and sound"],
+    "tools": ["Pixel Studio", "Premiere Pro"],
+    "cover": "",
+    "links": { "youtube": "https://www.youtube.com/@Gwynbleiddev", "github": "" },
+    "credit": ""
+  },
+  {
+    "id": "blender-study",
+    "title": "3D Modeling Study",
+    "category": "3d",
+    "year": 2026,
+    "status": "placeholder",
+    "summary": "Placeholder for a Blender modeling project.",
+    "story": "Sample text: this card holds the place of a real 3D project.",
+    "process": ["Sample step: blockout", "Sample step: modeling", "Sample step: lighting and render"],
+    "tools": ["Blender"],
+    "cover": "",
+    "links": { "youtube": "", "github": "" },
+    "credit": ""
+  }
+]

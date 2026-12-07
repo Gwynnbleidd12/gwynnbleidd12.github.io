@@ -110,6 +110,11 @@ address {
   font-style: normal;
 }
 
+/* The hidden attribute always wins, even over display: flex/grid */
+[hidden] {
+  display: none !important;
+}
+
 /* 3. Base ------------------------------------------------------------------ */
 html {
   scroll-behavior: smooth;
@@ -564,10 +569,296 @@ main > section:not(.hero) {
   100% { transform: translateY(-144px); opacity: 0; }
 }
 
+/* Works: heading and filters, then the card grid --------------------------- */
+.works-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* As many 18rem columns as fit; one column on small phones */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-3);
+}
+
+.works-message {
+  padding: var(--space-4);
+  color: var(--moon);
+  text-align: center;
+  max-width: none;
+  border: 1px dashed var(--mid);
+  border-radius: var(--radius);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg1);
+  border: 1px solid var(--bg2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--duration), border-color var(--duration),
+    box-shadow var(--duration);
+}
+
+/* Lift and moon border on hover, and when the card's button has keyboard focus */
+.card:hover,
+.card:has(.card-button:focus-visible) {
+  transform: translateY(-4px);
+  border-color: var(--moon);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--bg0) 80%, transparent);
+}
+
+.card-body {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.card-title {
+  font-size: var(--text-h3);
+}
+
+/* The button covers the whole card (via ::after), so the full card is clickable,
+   while the accessible name stays just the project title. */
+.card-button {
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--light);
+  background: none;
+  border: 0;
+}
+
+.card-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-button:focus-visible {
+  outline: none;               /* the whole card shows the focus instead */
+}
+
+.card:has(.card-button:focus-visible) {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+
+.card-summary {
+  font-size: var(--text-small);
+  color: color-mix(in srgb, var(--light) 80%, var(--bg1));
+}
+
+/* Category tag, year and status */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.75rem;
+  color: var(--moon);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  color: var(--light);
+  background-color: var(--bg2);
+  border: 1px solid var(--mid);
+  border-radius: var(--radius-pill);
+}
+
+.tag-status {
+  color: var(--moon);
+  background-color: var(--night);
+  border-color: color-mix(in srgb, var(--moon) 50%, transparent);
+}
+
+/* Cover: 16:10 frame with the image or a placeholder inside */
+.cover {
+  aspect-ratio: 16 / 10;
+  background-color: var(--night);
+  border-bottom: 1px solid var(--bg2);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder: category name over a soft gradient with thin Y2K grid lines */
+.cover-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--light) 70%, transparent);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--moon) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--moon) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(135deg, var(--from), var(--to));
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+.cover-design .cover-placeholder { --from: var(--main_dk); --to: var(--night); }
+.cover-3d     .cover-placeholder { --from: var(--night);   --to: var(--mid); }
+.cover-video  .cover-placeholder { --from: var(--main);    --to: var(--bg0); }
+.cover-code   .cover-placeholder { --from: var(--night);   --to: var(--bg0); }
+
+/* Project dialog ----------------------------------------------------------- */
+.project-dialog {
+  width: min(100% - 2 * var(--gutter), 48rem);
+  max-height: min(90vh, 56rem);
+  padding: 0;
+  margin: auto;
+  color: var(--light);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--bg0) 85%, transparent);
+}
+
+/* Only when open: a closed dialog must stay display: none */
+.project-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-dialog::backdrop {
+  background-color: color-mix(in srgb, var(--bg0) 80%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+/* The page behind does not scroll while the dialog is open */
+body:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.dialog-close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--light);
+  background-image: linear-gradient(to bottom, var(--main2), var(--main_dk));
+  border: 1px solid var(--main2);
+  border-radius: 50%;
+}
+
+.dialog-close:hover {
+  filter: brightness(1.2);
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+
+/* Children keep their full height; the body scrolls instead of squeezing them */
+.dialog-body > * {
+  flex-shrink: 0;
+}
+
+/* Edge-to-edge cover, wider and shorter than on cards so the text stays in view */
+.dialog-body > .cover {
+  aspect-ratio: 16 / 7;
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-1);
+}
+
+.dialog-title {
+  font-size: var(--text-h2);
+}
+
+.dialog-heading {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--moon);
+}
+
+/* "ol." is needed to beat the reset's ol[class], which removes the numbers */
+ol.process-list {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.process-list li::marker {
+  color: var(--moon);
+}
+
+.process-list img {
+  border-radius: var(--radius);
+}
+
+.tool-list,
+.dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.dialog-links {
+  margin-top: var(--space-2);
+}
+
+.dialog-credit {
+  font-size: var(--text-small);
+  color: var(--moon);
+}
+
+.video {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--bg0);
+}
+
+/* Shorts are vertical */
+.video-short {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 20rem);
+  align-self: center;
+}
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 /* 7. Motion ---------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Cards keep the border highlight but do not move */
+  .card:hover,
+  .card:has(.card-button:focus-visible) {
+    transform: none;
   }
 
   /* Lights stay where they are, faintly visible */
