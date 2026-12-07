@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gwynbleidd | Game developer &amp; graphic designer</title>
+  <meta name="description" content="Portfolio of Burak Polat (Gwynbleidd): graphic design, 3D, video editing and code.">
+  <meta name="theme-color" content="#0b0809">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gwynbleidd | Portfolio">
+  <meta property="og:description" content="Graphic design, 3D, video editing and code by Burak Polat.">
+  <meta property="og:url" content="https://gwynnbleidd12.github.io/">
+  <meta property="og:image" content="https://gwynnbleidd12.github.io/assets/images/mascot.png">
+
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@400;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Gwynbleidd</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#works">Works</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <img class="hero-mascot" src="assets/images/mascot.png" width="384" height="448"
+           alt="Pixel art mascot: a vampire-elf with long black hair, a white streak and amber eyes">
+      <h1 id="hero-title">Burak Polat</h1>
+      <p class="hero-tagline">Game developer &amp; graphic designer</p>
+      <div class="hero-actions">
+        <a class="button" href="#works">See my work</a>
+        <a class="button button-secondary" href="#contact">Contact</a>
+      </div>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">Works</h2>
+      <div class="filters" role="group" aria-label="Filter works by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="design" aria-pressed="false">Design</button>
+        <button type="button" data-filter="3d" aria-pressed="false">3D</button>
+        <button type="button" data-filter="video" aria-pressed="false">Video</button>
+        <button type="button" data-filter="code" aria-pressed="false">Code</button>
+      </div>
+      <ul class="works-grid" id="works-grid"></ul>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>Placeholder: I'm a Computer Engineering student who designs and also codes my own tools.</p>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <address>
+        <ul class="contact-list">
+          <li><a href="mailto:burqplt@gmail.com">burqplt@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/gwynbleiddev">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@Gwynbleiddev">YouTube</a></li>
+          <li><a href="https://github.com/Gwynnbleidd12">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/burak-polat-4474aa295/">LinkedIn</a></li>
+          <li><a class="button" href="assets/cv.pdf" target="_blank" rel="noopener" download="Burak-Polat-CV.pdf">Download CV</a></li>
+        </ul>
+      </address>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p lang="tr">Gününüz güzel geçsin</p>
+    <p><small>&copy; 2026 Burak Polat</small></p>
+  </footer>
+</body>
+</html>
