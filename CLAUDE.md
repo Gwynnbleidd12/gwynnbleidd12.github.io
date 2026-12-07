@@ -30,7 +30,7 @@ My rule still holds: nothing goes into this project that I can't explain. So:
 ## Tech rules
 
 - Plain HTML, CSS and JavaScript. No frameworks, no build step, no npm, no bundler.
-- No external JS libraries. Fonts: Google Fonts is allowed (Pixelify Sans, plus one readable body font).
+- No external JS libraries. Fonts: Google Fonts is allowed (one Y2K display face for headings, one readable body font).
 - Projects are data, not markup: every work item lives in `data/projects.json`; `js/main.js` fetches it
   and renders the cards and the filters. Never hard-code project cards in `index.html`.
 - Use ES modules only if needed; keep it simple. I work from the Claude Code app, not a local terminal:
@@ -120,9 +120,14 @@ Palette `blood_coal` (use these as CSS custom properties in `:root`, never inven
 | night   | #121a2b   | navy, Y2K void sections              |
 | moon    | #a9bdd6   | pale blue, borders, chrome shine     |
 
-- Typography: Pixelify Sans for headings, logo and buttons only. A clean readable sans for body text.
-- Pixel details: crisp edges, `image-rendering: pixelated` on sprites, small stepped/rounded corners,
-  1px moon-colored borders, Y2K window-style panels (chrome title bar with three small buttons).
+- NOTHING is pixel-style except the mascot. No pixel fonts, no stepped corners, no dithering, no
+  pixel borders. The mascot is the only pixel art on the site (`image-rendering: pixelated` on it only).
+- Typography, Y2K but professional: headings, logo and buttons in a wide, technical Y2K display face
+  (Michroma, same family as my AI club logo; Syncopate or Orbitron only if Michroma doesn't work).
+  Body text in a clean, highly readable sans (e.g. Manrope or Inter). Display face for short text only.
+- Y2K details, used sparingly: subtle chrome/metallic gradients on headings or borders, glossy buttons
+  with a soft highlight, thin 1px moon-colored lines, soft glows, window-style panels with a chrome title
+  bar and three small buttons. Smooth rounded corners, not pixel steps.
 - At most one amber accent visible per screen area.
 - Animations are subtle and short. Respect `prefers-reduced-motion`.
 
