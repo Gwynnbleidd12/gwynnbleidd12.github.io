@@ -92,19 +92,27 @@ function createCard(project, index) {
   body.append(heading);
 
   body.append(createElement('p', 'card-summary', project.summary));
+  if (project.aiAssisted) body.append(createAiNote());
   item.append(body);
   return item;
 }
 
-// Category tag, year and an honest status label ("concept") if there is one.
+// Category tag, year (if known) and an honest status label ("concept") if there is one.
 function createMeta(project) {
   const meta = createElement('p', 'meta');
   meta.append(createElement('span', 'tag', CATEGORY_LABELS[project.category] || project.category));
-  meta.append(createElement('span', 'meta-year', String(project.year)));
+  if (project.year) {
+    meta.append(createElement('span', 'meta-year', String(project.year)));
+  }
   if (project.status) {
     meta.append(createElement('span', 'tag tag-status', project.status));
   }
   return meta;
+}
+
+// Shown on AI-assisted work, on the card and in the detail view.
+function createAiNote() {
+  return createElement('p', 'ai-note', 'AI-assisted · art direction by me');
 }
 
 // Real cover image if the project has one, otherwise a styled placeholder.
@@ -177,6 +185,7 @@ function openProject(project) {
   title.id = 'dialog-title';
 
   const content = [createCover(project), createMeta(project), title];
+  if (project.aiAssisted) content.push(createAiNote());
   content.push(createElement('p', 'dialog-story', project.story));
 
   const video = createVideo(project.links && project.links.youtube, project.title);
@@ -289,7 +298,11 @@ dialog.addEventListener('close', () => {
 
 loadProjects();
 
-// --- 7. Mascot blink on touch screens --------------------------------------
+// --- 7. Footer year ---------------------------------------------------------
+// The HTML already says 2026; this keeps it current in later years.
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+// --- 8. Mascot blink on touch screens --------------------------------------
 // Mouse hover and keyboard focus are handled in CSS; a tap has no CSS state
 // that ends by itself, so it needs a few lines here.
 const mascot = document.querySelector('.mascot');

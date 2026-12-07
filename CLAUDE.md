@@ -73,15 +73,15 @@ My rule still holds: nothing goes into this project that I can't explain. So:
 
 ```json
 {
-  "id": "ai-club-logo",
-  "title": "İzmir Bakırçay AI Club Logo",
+  "id": "ai-community-logo",
+  "title": "İzmir Bakırçay AI Community Logo",
   "category": "design",
   "year": 2026,
   "summary": "One sentence shown on the card.",
   "story": "Longer text for the detail view.",
   "process": ["image or step", "..."],
   "tools": ["Photoshop"],
-  "cover": "assets/images/ai-club-logo.webp",
+  "cover": "assets/images/ai-community-logo.webp",
   "links": { "youtube": "", "github": "" },
   "credit": ""
 }
@@ -123,7 +123,7 @@ Palette `blood_coal` (use these as CSS custom properties in `:root`, never inven
 - NOTHING is pixel-style except the mascot. No pixel fonts, no stepped corners, no dithering, no
   pixel borders. The mascot is the only pixel art on the site (`image-rendering: pixelated` on it only).
 - Typography, Y2K but professional: headings, logo and buttons in a wide, technical Y2K display face
-  (Michroma, same family as my AI club logo; Syncopate or Orbitron only if Michroma doesn't work).
+  (Michroma, same family as my AI community logo; Syncopate or Orbitron only if Michroma doesn't work).
   Body text in a clean, highly readable sans (e.g. Manrope or Inter). Display face for short text only.
 - Y2K details, used sparingly: subtle chrome/metallic gradients on headings or borders, glossy buttons
   with a soft highlight, thin 1px moon-colored lines, soft glows, window-style panels with a chrome title

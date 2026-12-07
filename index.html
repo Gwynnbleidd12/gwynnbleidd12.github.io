@@ -7,13 +7,25 @@
   <meta name="description" content="Portfolio of Burak Polat (Gwynbleidd): graphic design, 3D, video editing and code.">
   <meta name="theme-color" content="#0b0809">
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Gwynbleidd | Portfolio">
-  <meta property="og:description" content="Graphic design, 3D, video editing and code by Burak Polat.">
-  <meta property="og:url" content="https://gwynnbleidd12.github.io/">
-  <meta property="og:image" content="https://gwynnbleidd12.github.io/assets/images/mascot.png">
+  <link rel="canonical" href="https://gwynnbleidd12.github.io/">
 
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <!-- Link previews (WhatsApp, LinkedIn, Discord, X...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gwynbleidd">
+  <meta property="og:title" content="Burak Polat | Game developer &amp; graphic designer">
+  <meta property="og:description" content="Portfolio: graphic design, 3D, video editing and code. I design, and I build the tools I design with.">
+  <meta property="og:url" content="https://gwynnbleidd12.github.io/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://gwynnbleidd12.github.io/assets/images/mascot.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="384">
+  <meta property="og:image:height" content="448">
+  <meta property="og:image:alt" content="Pixel art mascot of Gwynbleidd: a vampire-elf with long black hair and amber eyes">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Icons: browser tab, and phone home screen -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,20 +98,74 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <p>Placeholder: I'm a Computer Engineering student who designs and also codes my own tools.</p>
+      <div class="about-text">
+        <p class="about-lead">I design, and I build the tools I design with.</p>
+        <p>I'm Burak, a Computer Engineering student at İzmir Bakırçay University. I create visual identities, logos and short pixel-art videos, and I write the code behind them, from the Python engine that renders my channel's videos to this website. For me design and code are one craft: when a tool I need doesn't exist, I make it.</p>
+        <dl class="skills">
+          <div>
+            <dt>Design</dt>
+            <dd>Photoshop, Premiere Pro, Blender, visual identity, logo design</dd>
+          </div>
+          <div>
+            <dt>Code</dt>
+            <dd>Python, C#, C, HTML, CSS, JavaScript</dd>
+          </div>
+        </dl>
+        <p class="learning"><span class="learning-label">Currently learning</span> C++, Unity, graphics programming</p>
+      </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <address>
+      <p class="contact-intro">Have a project or a role in mind? Write to me, or find my work here.</p>
+      <address class="panel contact-panel">
+        <div class="panel-bar">
+          <span class="panel-title">contact.exe</span>
+          <span class="panel-controls" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
         <ul class="contact-list">
-          <li><a href="mailto:burqplt@gmail.com">burqplt@gmail.com</a></li>
-          <li><a href="https://www.instagram.com/gwynbleiddev">Instagram</a></li>
-          <li><a href="https://www.youtube.com/@Gwynbleiddev">YouTube</a></li>
-          <li><a href="https://github.com/Gwynnbleidd12">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/burak-polat-4474aa295/">LinkedIn</a></li>
-          <li><a class="button" href="assets/cv.pdf" target="_blank" rel="noopener" download="Burak-Polat-CV.pdf">Download CV</a></li>
+          <li>
+            <a class="contact-link" href="mailto:burqplt@gmail.com">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#icon-mail"></use></svg>
+              <span class="contact-label">Email</span>
+              <span class="contact-handle">burqplt@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="https://www.instagram.com/gwynbleiddev" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#icon-instagram"></use></svg>
+              <span class="contact-label">Instagram</span>
+              <span class="contact-handle">@gwynbleiddev</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="https://www.youtube.com/@Gwynbleiddev" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#icon-youtube"></use></svg>
+              <span class="contact-label">YouTube</span>
+              <span class="contact-handle">@Gwynbleiddev</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="https://github.com/Gwynnbleidd12" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#icon-github"></use></svg>
+              <span class="contact-label">GitHub</span>
+              <span class="contact-handle">Gwynnbleidd12</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="https://www.linkedin.com/in/burak-polat-4474aa295/" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#icon-linkedin"></use></svg>
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-handle">Burak Polat</span>
+            </a>
+          </li>
         </ul>
+        <div class="contact-cv">
+          <a class="button" href="assets/cv.pdf" target="_blank" rel="noopener" download="Burak-Polat-CV.pdf">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#icon-download"></use></svg>
+            Download CV
+          </a>
+        </div>
       </address>
     </section>
   </main>
@@ -116,8 +182,8 @@
   </dialog>
 
   <footer class="site-footer">
-    <p lang="tr">Gününüz güzel geçsin</p>
-    <p><small>&copy; 2026 Burak Polat</small></p>
+    <p class="footer-signoff" lang="tr">Gününüz güzel geçsin</p>
+    <p><small>&copy; <span id="year">2026</span> Burak Polat</small></p>
   </footer>
 </body>
 </html>
